@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — PlanU</title>
+  <style>
+    :root { --bg: #080c18; --surface: #11182b; --border: #23304a; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 44px 20px 64px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+    h2 { font-size: 1.15rem; margin: 22px 0 8px; color: #fff; }
+    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav { margin-bottom: 20px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav"><a href="index.html">&larr; Back to PlanU</a></div>
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: December 1, 2026 &bull; App: PlanU: Offline Day Planner</p>
+
+      <h2>1. 100% Local-First Storage &amp; Zero Tracking</h2>
+      <p>
+        PlanU is designed as an offline-first day planner. By default, all of your Plans, Auto-Plans,
+        Focus history, Logs, Streaks, and preferences are stored locally on your device only.
+        We do not operate external user servers, and we do not collect, sell, rent, or track any personal data.
+      </p>
+
+      <h2>2. Optional Google Sign-In &amp; Google Drive Backup</h2>
+      <p>
+        If you voluntarily choose to sign in with Google during onboarding or inside PlanU's Settings,
+        PlanU requests access strictly to your Google account email/profile (for displaying your signed-in account)
+        and the private hidden <code>https://www.googleapis.com/auth/drive.appdata</code> folder in your own Google Drive.
+      </p>
+      <ul>
+        <li>PlanU only reads, writes, and deletes its own backup files (<code>planu_tasks.json</code>, <code>planu_routines.json</code>, <code>planu_streaks.json</code>, and <code>planu_logs.json</code>) inside your hidden app folder.</li>
+        <li>PlanU cannot see, access, or modify any other files in your Google Drive.</li>
+        <li>You can delete individual backups, erase all cloud backups, or disconnect your Google account anytime from <strong>Settings &rarr; Account &amp; Sync</strong>.</li>
+      </ul>
+
+      <h2>3. Google API Services User Data Policy</h2>
+      <p>
+        PlanU's use and transfer of information received from Google APIs strictly adheres to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+
+      <h2>4. Optional Device Calendar Sync</h2>
+      <p>
+        Calendar permissions are requested only if you explicitly enable Calendar Sync on a Plan or Auto-Plan.
+        PlanU only creates, updates, or deletes calendar events that you choose to sync from PlanU.
+      </p>
+
+      <h2>5. Live Sky &amp; Weather (Zero GPS)</h2>
+      <p>
+        When your device is connected to the internet, PlanU checks approximate city-level weather via free
+        public GeoJS and Open-Meteo endpoints to render the sidebar sky backdrop. Precise GPS location is
+        never requested, accessed, or stored.
+      </p>
+
+      <h2>6. Device-Native App Lock &amp; Private Logs</h2>
+      <p>
+        When you enable App Lock or open a private Log topic, authentication is handled strictly by Android's
+        system Biometric/PIN prompt. PlanU never sees, accesses, or stores your fingerprint, face, or PIN.
+      </p>
+
+      <h2>7. No Ads, Cookies, or Third-Party Trackers</h2>
+      <p>
+        PlanU contains no advertisements, analytics SDKs, cookies, or third-party tracking libraries.
+      </p>
+
+      <h2>8. Data Retention &amp; Deletion</h2>
+      <p>
+        You have complete control over your data. Inside PlanU's <strong>Settings &rarr; Account &amp; Sync</strong>,
+        you can export your data, configure automatic cleanup of old plans, or permanently wipe all local and
+        Google Drive backup data at any time.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy, contact us at
+        <a href="mailto:tm.bigmouse@gmail.com">tm.bigmouse@gmail.com</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
