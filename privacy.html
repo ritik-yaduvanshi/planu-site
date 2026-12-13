@@ -4,106 +4,516 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — PlanU</title>
+  <meta name="description" content="PlanU Offline Day Planner Privacy Policy — 100% local-first storage, zero ads, zero trackers, optional private Google Drive AppData backup." />
   <style>
-    :root { --bg: #080c18; --surface: #11182b; --border: #23304a; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; }
+    :root {
+      --bg: #070b14;
+      --bg-glow-1: rgba(37, 99, 235, 0.22);
+      --bg-glow-2: rgba(13, 148, 136, 0.16);
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --surface-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --success: #34d399;
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fc;
+        --bg-glow-1: rgba(37, 99, 235, 0.12);
+        --bg-glow-2: rgba(13, 148, 136, 0.10);
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-solid: #ffffff;
+        --surface-soft: rgba(15, 23, 42, 0.035);
+        --border: rgba(15, 23, 42, 0.10);
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-2: #0d9488;
+        --success: #16a34a;
+      }
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--bg-glow-2), transparent 40%);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 760px; margin: 0 auto; padding: 44px 20px 64px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 28px;
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
     }
-    h1 { font-size: 2rem; margin-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-    h2 { font-size: 1.15rem; margin: 22px 0 8px; color: #fff; }
-    p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
-    ul { padding-left: 20px; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .back-link:hover { color: var(--text); border-color: var(--accent); }
+    .ver-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 30px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 68ch;
+      margin-bottom: 18px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* Promise Cards */
+    .promises {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .promise {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .promise strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .promise span {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+    .promise-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--success);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Quick Jump TOC */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .toc a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .toc a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 14px;
+      scroll-margin-top: 20px;
+    }
+    .section h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    li strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .nav { margin-bottom: 20px; font-size: 0.9rem; }
+
+    /* Permissions Table */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text);
+      font-weight: 700;
+      background: var(--surface-soft);
+    }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="nav"><a href="index.html">&larr; Back to PlanU</a></div>
-    <div class="card">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="index.html">&larr; Back to PlanU</a>
+      <span class="ver-pill">PlanU v2.2.1</span>
+    </div>
+
+    <header class="hero">
+      <div class="eyebrow">Privacy First &bull; Offline By Design</div>
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective Date: December 6, 2026 &bull; App: PlanU: Offline Day Planner</p>
-
-      <h2>1. 100% Local-First Storage &amp; Zero Tracking</h2>
-      <p>
-        PlanU is designed as an offline-first day planner. By default, all of your Plans, Auto-Plans,
-        Focus history, Logs, Streaks, and preferences are stored locally on your device only.
-        We do not operate external user servers, and we do not collect, sell, rent, or track any personal data.
+      <p class="subtitle">
+        PlanU is built as a 100% offline-first day planner. Your plans, habits, focus sessions,
+        and private journals belong strictly to you—stored locally on your device, with zero ads
+        and zero tracking.
       </p>
+      <div class="meta-row">
+        <span><strong>Effective Date:</strong> December 13, 2026</span>
+        <span><strong>App:</strong> PlanU: Offline Day Planner</span>
+        <span><strong>Platform:</strong> Android</span>
+      </div>
+    </header>
 
-      <h2>2. Optional Google Sign-In &amp; Google Drive Backup</h2>
+    <section class="promises" aria-label="Privacy highlights">
+      <div class="promise">
+        <span class="promise-badge">Local Only</span>
+        <strong>100% Offline-First</strong>
+        <span>All core features work with zero internet and no account required.</span>
+      </div>
+      <div class="promise">
+        <span class="promise-badge">Zero Tracking</span>
+        <strong>No Ads or Analytics</strong>
+        <span>No ad SDKs, no cookies, no telemetry, and never any data selling.</span>
+      </div>
+      <div class="promise">
+        <span class="promise-badge">Biometric Vault</span>
+        <strong>Device-Native Lock</strong>
+        <span>App Lock &amp; Private Logs use Android's system Biometric/PIN prompt.</span>
+      </div>
+      <div class="promise">
+        <span class="promise-badge">Your Cloud</span>
+        <strong>Private Drive AppData</strong>
+        <span>Optional backup writes only to your own hidden Google Drive app folder.</span>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Jump to section">
+      <a href="#local-storage">Local Storage</a>
+      <a href="#widgets">Widgets &amp; Privacy</a>
+      <a href="#app-lock">App Lock &amp; Vault</a>
+      <a href="#google-drive">Google Drive Backup</a>
+      <a href="#calendar-alarms">Calendar &amp; Alarms</a>
+      <a href="#weather">Weather &amp; Location</a>
+      <a href="#steps">Step Counter</a>
+      <a href="#permissions">Permissions Table</a>
+      <a href="#deletion">Data Control</a>
+      <a href="#children">Children's Privacy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <article class="section" id="local-storage">
+      <h2><span class="num">1</span> 100% Local-First Storage &amp; Zero Tracking</h2>
       <p>
-        If you voluntarily choose to sign in with Google during onboarding or inside PlanU's Settings,
-        PlanU requests access strictly to your Google account email/profile (for displaying your signed-in account)
-        and the private hidden <code>https://www.googleapis.com/auth/drive.appdata</code> folder in your own Google Drive.
+        By default, all of your Plans, Smart Plans, Auto-Plans, Focus Timer sessions, Tactile Logs,
+        Streaks, Analytics history, and appearance preferences are stored exclusively in local storage
+        (Hive) on your device.
+      </p>
+      <p>
+        PlanU does not operate any proprietary backend servers to collect user data. We do not include
+        third-party advertising SDKs, behavioral analytics trackers, or cookies, and we never collect,
+        sell, rent, or share your personal information.
+      </p>
+    </article>
+
+    <article class="section" id="widgets">
+      <h2><span class="num">2</span> Home Screen Widgets &amp; Title Privacy</h2>
+      <p>
+        PlanU's 14 Android Home Screen Widgets read compact snapshots stored strictly in your device's
+        local <code>SharedPreferences</code>. No widget data is transmitted off your device.
       </p>
       <ul>
-        <li>PlanU only reads, writes, and deletes its own backup files (<code>planu_tasks.json</code>, <code>planu_routines.json</code>, <code>planu_streaks.json</code>, and <code>planu_logs.json</code>) inside your hidden app folder.</li>
-        <li>PlanU cannot see, access, or modify any other files in your Google Drive.</li>
-        <li>You can delete individual backups, erase all cloud backups, or disconnect your Google account anytime from <strong>Settings &rarr; Account &amp; Sync</strong>.</li>
+        <li><strong>Private Journal Exclusion:</strong> Entries in Private Log Topics (such as Secret Diary) are strictly excluded from the Journal Home Screen Widget.</li>
+        <li><strong>Hide Plan Titles:</strong> You can enable <strong>Settings &rarr; Widgets &rarr; Hide plan titles</strong> to mask plan and log titles with generic placeholders on your home screen, and separately hide titles on lock-screen notifications.</li>
       </ul>
+    </article>
 
-      <h2>3. Google API Services User Data Policy</h2>
+    <article class="section" id="app-lock">
+      <h2><span class="num">3</span> Device-Native App Lock &amp; Private Logs</h2>
+      <p>
+        When you enable App Lock or open a Private Log Topic, authentication is handled strictly by
+        Android's built-in Biometric / Device Credential (fingerprint, face unlock, PIN, or pattern) prompt.
+        PlanU never sees, accesses, or stores your biometric data or device PIN.
+      </p>
+      <p>
+        Private topics auto-relock according to your configured grace period when the app is backgrounded,
+        and are <strong>excluded from Google Drive backups by default</strong> unless you explicitly enable
+        <em>Include private logs in cloud backup</em>.
+      </p>
+    </article>
+
+    <article class="section" id="google-drive">
+      <h2><span class="num">4</span> Optional Google Sign-In &amp; Google Drive Backup</h2>
+      <p>
+        If you voluntarily sign in with Google in PlanU, the app requests access strictly to your Google
+        account email/profile (to display your signed-in account) and the hidden private
+        <code>https://www.googleapis.com/auth/drive.appdata</code> folder in your own Google Drive.
+      </p>
+      <ul>
+        <li>PlanU only reads, writes, and deletes its own backup snapshot files inside your hidden app folder.</li>
+        <li>PlanU cannot view, read, or modify any other files or folders in your Google Drive.</li>
+        <li>You can delete cloud backups or disconnect your Google account at any time from <strong>Settings &rarr; Account &amp; Sync</strong>.</li>
+      </ul>
       <p>
         PlanU's use and transfer of information received from Google APIs strictly adheres to the
         <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
         including the Limited Use requirements.
       </p>
+    </article>
 
-      <h2>4. Optional Device Calendar Sync</h2>
+    <article class="section" id="calendar-alarms">
+      <h2><span class="num">5</span> Optional Device Calendar Sync &amp; Local Alarms</h2>
       <p>
-        Calendar permissions are requested only if you explicitly enable Calendar Sync on a Plan or Auto-Plan.
-        PlanU only creates, updates, or deletes calendar events that you choose to sync from PlanU.
+        Calendar permissions (<code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code>) are requested only
+        if you explicitly enable Calendar Sync. PlanU only creates, updates, or removes calendar events
+        that you choose to sync from PlanU.
       </p>
+      <p>
+        Reminders, Focus Timer lock-screen progress notifications, and Exact Alarms
+        (<code>SCHEDULE_EXACT_ALARM</code>) are scheduled and triggered strictly locally on your Android
+        device—no remote push notification servers are used.
+      </p>
+    </article>
 
-      <h2>5. Live Sky &amp; Weather (Optional City-Level Location)</h2>
+    <article class="section" id="weather">
+      <h2><span class="num">6</span> Live Sky &amp; Weather (Optional City-Level Location)</h2>
       <p>
-        To render the sidebar sky backdrop and local weather, you can search for a city manually, grant
-        optional foreground approximate location permission (<code>ACCESS_COARSE_LOCATION</code>), or let PlanU
-        check approximate city-level weather via free public GeoJS and Open-Meteo endpoints when online.
-        Precise GPS coordinates and background location tracking are never requested, accessed, or stored.
+        To render the Sidebar's living sky, local weather, and astronomical Moon phase when online, you
+        may pick a city manually, grant optional foreground approximate location
+        (<code>ACCESS_COARSE_LOCATION</code>), or use city-level lookup via free public
+        <strong>GeoJS</strong> and <strong>Open-Meteo</strong> endpoints.
       </p>
+      <p>
+        Precise GPS coordinates and background location tracking are <strong>never</strong> requested,
+        accessed, or stored.
+      </p>
+    </article>
 
-      <h2>6. Optional Offline Step Counter</h2>
+    <article class="section" id="steps">
+      <h2><span class="num">7</span> Optional Offline Step Counter</h2>
       <p>
-        If you use a Walk Daily Auto-Plan and grant optional Activity Recognition permission
-        (<code>ACTIVITY_RECOGNITION</code>), PlanU reads Android's on-device step sensor strictly locally to
-        update your daily walking progress. Step sensor data never leaves your device.
+        If you enable a Walk Daily Auto-Plan and grant optional Activity Recognition permission
+        (<code>ACTIVITY_RECOGNITION</code>), PlanU reads Android's on-device hardware step counter
+        strictly locally to update your daily step progress. Step data never leaves your phone.
       </p>
+    </article>
 
-      <h2>7. Device-Native App Lock &amp; Private Logs</h2>
-      <p>
-        When you enable App Lock or open a private Log topic, authentication is handled strictly by Android's
-        system Biometric/PIN prompt. PlanU never sees, accesses, or stores your fingerprint, face, or PIN.
-      </p>
+    <article class="section" id="permissions">
+      <h2><span class="num">8</span> Android Permissions Transparency</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Required?</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>Optional</td>
+              <td>Local plan reminders, Focus session status, and alarms.</td>
+            </tr>
+            <tr>
+              <td><code>SCHEDULE_EXACT_ALARM</code></td>
+              <td>Optional</td>
+              <td>Exact-time alarms for critical scheduled plans (falls back cleanly if denied).</td>
+            </tr>
+            <tr>
+              <td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td>
+              <td>Optional</td>
+              <td>Syncing PlanU plans you choose to your device Calendar.</td>
+            </tr>
+            <tr>
+              <td><code>ACTIVITY_RECOGNITION</code></td>
+              <td>Optional</td>
+              <td>On-device step counting for Walk Daily Auto-Plans.</td>
+            </tr>
+            <tr>
+              <td><code>ACCESS_COARSE_LOCATION</code></td>
+              <td>Optional</td>
+              <td>Foreground city-level weather &amp; sky in Sidebar (manual city search also available).</td>
+            </tr>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>Optional features only</td>
+              <td>Optional Google Drive AppData backup and live Sidebar weather.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
 
-      <h2>8. No Ads, Cookies, or Third-Party Trackers</h2>
+    <article class="section" id="deletion">
+      <h2><span class="num">9</span> Data Retention, Export &amp; Deletion</h2>
       <p>
-        PlanU contains no advertisements, analytics SDKs, cookies, or third-party tracking libraries.
+        You have complete control over your data at all times. Inside PlanU's
+        <strong>Settings &rarr; Data Management</strong> and <strong>Account &amp; Sync</strong>, you can:
       </p>
+      <ul>
+        <li>Edit or delete individual plans, Auto-Plans, focus logs, or journal entries.</li>
+        <li>Erase all cloud backups stored in your Google Drive AppData folder or sign out of Google.</li>
+        <li>Permanently wipe all local app data, or uninstall the app to remove all local storage immediately.</li>
+      </ul>
+    </article>
 
-      <h2>9. Data Retention &amp; Deletion</h2>
+    <article class="section" id="children">
+      <h2><span class="num">10</span> Children's Privacy &amp; Policy Updates</h2>
       <p>
-        You have complete control over your data. Inside PlanU's <strong>Settings &rarr; Account &amp; Sync</strong>,
-        you can export your data, configure automatic cleanup of old plans, or permanently wipe all local and
-        Google Drive backup data at any time.
+        PlanU does not knowingly collect personal information from children under 13 (or the applicable
+        age of digital consent in your jurisdiction). Because PlanU stores data locally on-device with no
+        central account system, no personal data is transmitted to us.
       </p>
+      <p>
+        We may update this Privacy Policy as new features are introduced. Any changes will be reflected on
+        this page with an updated Effective Date and inside the app's Privacy Policy screen.
+      </p>
+    </article>
 
-      <h2>10. Contact Us</h2>
+    <article class="section" id="contact">
+      <h2><span class="num">11</span> Contact &amp; Support</h2>
       <p>
-        If you have questions about this Privacy Policy, contact us at
-        <a href="mailto:ritikbhushanyadav@gmail.com">ritikbhushanyadav@gmail.com</a>.
+        For privacy inquiries, Google Play data questions, or feedback about PlanU, please open an issue
+        on the official PlanU repository or reach out via the developer support channel listed on the
+        Google Play Store listing.
       </p>
-    </div>
+    </article>
+
+    <footer>
+      PlanU: Offline Day Planner &bull; v2.2.1 &bull; Privacy-First Productivity
+    </footer>
   </div>
 </body>
 </html>
