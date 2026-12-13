@@ -5,296 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — PlanU</title>
   <meta name="description" content="PlanU Offline Day Planner Privacy Policy — 100% local-first storage, zero ads, zero trackers, optional private Google Drive AppData backup." />
-  <style>
-    :root {
-      --bg: #070b14;
-      --bg-glow-1: rgba(37, 99, 235, 0.22);
-      --bg-glow-2: rgba(13, 148, 136, 0.16);
-      --surface: rgba(17, 24, 39, 0.78);
-      --surface-solid: #111827;
-      --surface-soft: rgba(255, 255, 255, 0.04);
-      --border: rgba(255, 255, 255, 0.10);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #2563eb;
-      --success: #34d399;
-      --radius: 20px;
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f6f8fc;
-        --bg-glow-1: rgba(37, 99, 235, 0.12);
-        --bg-glow-2: rgba(13, 148, 136, 0.10);
-        --surface: rgba(255, 255, 255, 0.88);
-        --surface-solid: #ffffff;
-        --surface-soft: rgba(15, 23, 42, 0.035);
-        --border: rgba(15, 23, 42, 0.10);
-        --text: #0f172a;
-        --muted: #475569;
-        --accent: #2563eb;
-        --accent-2: #0d9488;
-        --success: #16a34a;
-      }
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 42%),
-        radial-gradient(circle at 88% 18%, var(--bg-glow-2), transparent 40%);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 28px 20px 72px;
-    }
-
-    /* Top Nav */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .back-link:hover { color: var(--text); border-color: var(--accent); }
-    .ver-pill {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 34px 30px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      margin-bottom: 20px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 68ch;
-      margin-bottom: 18px;
-    }
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-
-    /* Promise Cards */
-    .promises {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .promise {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-    }
-    .promise strong {
-      display: block;
-      font-size: 0.94rem;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-    .promise span {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.45;
-      display: block;
-    }
-    .promise-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--success);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* Quick Jump TOC */
-    .toc {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .toc a {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
-    }
-    .toc a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Sections */
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 26px;
-      margin-bottom: 14px;
-      scroll-margin-top: 20px;
-    }
-    .section h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-    }
-    .num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    p, li {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-    p:last-child, ul:last-child { margin-bottom: 0; }
-    ul { padding-left: 20px; margin-bottom: 10px; }
-    li strong { color: var(--text); }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.84em;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Permissions Table */
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      color: var(--text);
-      font-weight: 700;
-      background: var(--surface-soft);
-    }
-    td { color: var(--muted); }
-    tr:last-child td { border-bottom: none; }
-
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-  </style>
+  <link rel="icon" type="image/png" href="planu_logo_120.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back-link" href="index.html">&larr; Back to PlanU</a>
-      <span class="ver-pill">PlanU v2.2.1</span>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="planu_logo_120.png" alt="PlanU Logo" />
+        <span>PlanU</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a class="active" href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a class="nav-cta" href="mailto:ritikbhushanyadav@gmail.com?subject=PlanU%20Privacy%20Inquiry">Support</a>
+      </nav>
     </div>
+  </header>
 
-    <header class="hero">
-      <div class="eyebrow">Privacy First &bull; Offline By Design</div>
+  <main class="container-narrow">
+    <section class="doc-hero">
+      <div class="pill-badge">Privacy First &bull; Offline By Design</div>
       <h1>Privacy Policy</h1>
-      <p class="subtitle">
+      <p class="hero-sub" style="margin-bottom:0;">
         PlanU is built as a 100% offline-first day planner. Your plans, habits, focus sessions,
         and private journals belong strictly to you—stored locally on your device, with zero ads
         and zero tracking.
       </p>
-      <div class="meta-row">
+      <div class="doc-meta">
         <span><strong>Effective Date:</strong> December 13, 2026</span>
-        <span><strong>App:</strong> PlanU: Offline Day Planner</span>
+        <span><strong>App:</strong> PlanU: Offline Day Planner (v2.2.1)</span>
         <span><strong>Platform:</strong> Android</span>
       </div>
-    </header>
+    </section>
 
     <section class="promises" aria-label="Privacy highlights">
       <div class="promise">
@@ -333,7 +78,7 @@
       <a href="#contact">Contact</a>
     </nav>
 
-    <article class="section" id="local-storage">
+    <article class="doc-section" id="local-storage">
       <h2><span class="num">1</span> 100% Local-First Storage &amp; Zero Tracking</h2>
       <p>
         By default, all of your Plans, Smart Plans, Auto-Plans, Focus Timer sessions, Tactile Logs,
@@ -347,7 +92,7 @@
       </p>
     </article>
 
-    <article class="section" id="widgets">
+    <article class="doc-section" id="widgets">
       <h2><span class="num">2</span> Home Screen Widgets &amp; Title Privacy</h2>
       <p>
         PlanU's 14 Android Home Screen Widgets read compact snapshots stored strictly in your device's
@@ -359,7 +104,7 @@
       </ul>
     </article>
 
-    <article class="section" id="app-lock">
+    <article class="doc-section" id="app-lock">
       <h2><span class="num">3</span> Device-Native App Lock &amp; Private Logs</h2>
       <p>
         When you enable App Lock or open a Private Log Topic, authentication is handled strictly by
@@ -373,7 +118,7 @@
       </p>
     </article>
 
-    <article class="section" id="google-drive">
+    <article class="doc-section" id="google-drive">
       <h2><span class="num">4</span> Optional Google Sign-In &amp; Google Drive Backup</h2>
       <p>
         If you voluntarily sign in with Google in PlanU, the app requests access strictly to your Google
@@ -392,7 +137,7 @@
       </p>
     </article>
 
-    <article class="section" id="calendar-alarms">
+    <article class="doc-section" id="calendar-alarms">
       <h2><span class="num">5</span> Optional Device Calendar Sync &amp; Local Alarms</h2>
       <p>
         Calendar permissions (<code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code>) are requested only
@@ -406,7 +151,7 @@
       </p>
     </article>
 
-    <article class="section" id="weather">
+    <article class="doc-section" id="weather">
       <h2><span class="num">6</span> Live Sky &amp; Weather (Optional City-Level Location)</h2>
       <p>
         To render the Sidebar's living sky, local weather, and astronomical Moon phase when online, you
@@ -420,7 +165,7 @@
       </p>
     </article>
 
-    <article class="section" id="steps">
+    <article class="doc-section" id="steps">
       <h2><span class="num">7</span> Optional Offline Step Counter</h2>
       <p>
         If you enable a Walk Daily Auto-Plan and grant optional Activity Recognition permission
@@ -429,7 +174,7 @@
       </p>
     </article>
 
-    <article class="section" id="permissions">
+    <article class="doc-section" id="permissions">
       <h2><span class="num">8</span> Android Permissions Transparency</h2>
       <div class="table-wrap">
         <table>
@@ -476,7 +221,7 @@
       </div>
     </article>
 
-    <article class="section" id="deletion">
+    <article class="doc-section" id="deletion">
       <h2><span class="num">9</span> Data Retention, Export &amp; Deletion</h2>
       <p>
         You have complete control over your data at all times. Inside PlanU's
@@ -489,7 +234,7 @@
       </ul>
     </article>
 
-    <article class="section" id="children">
+    <article class="doc-section" id="children">
       <h2><span class="num">10</span> Children's Privacy &amp; Policy Updates</h2>
       <p>
         PlanU does not knowingly collect personal information from children under 13 (or the applicable
@@ -502,18 +247,28 @@
       </p>
     </article>
 
-    <article class="section" id="contact">
+    <article class="doc-section" id="contact">
       <h2><span class="num">11</span> Contact &amp; Support</h2>
       <p>
-        For privacy inquiries, Google Play data questions, or feedback about PlanU, please open an issue
-        on the official PlanU repository or reach out via the developer support channel listed on the
-        Google Play Store listing.
+        If you have any questions about this Privacy Policy, data deletion, or PlanU's privacy practices,
+        contact our support team at
+        <a href="mailto:ritikbhushanyadav@gmail.com">ritikbhushanyadav@gmail.com</a>.
       </p>
     </article>
+  </main>
 
-    <footer>
-      PlanU: Offline Day Planner &bull; v2.2.1 &bull; Privacy-First Productivity
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>PlanU: Offline Day Planner</strong> &bull; v2.2.1 &bull; &copy; 2026 PlanU<br />
+        Support: <a href="mailto:ritikbhushanyadav@gmail.com">ritikbhushanyadav@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

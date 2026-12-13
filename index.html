@@ -5,101 +5,242 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="4SiIEqfJcKbw16IBVaI48W7HNkBEBcOlc-aeUJ2Wzf8" />
   <title>PlanU — Offline Day Planner, Auto-Plans, Focus &amp; Logs</title>
-  <style>
-    :root {
-      --bg: #080c18;
-      --surface: #11182b;
-      --border: #23304a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #2563eb;
-      --accent: #0d9488;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #102342 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
-    }
-    .container { max-width: 820px; margin: 0 auto; padding: 48px 20px 64px; }
-    .hero { text-align: center; margin-bottom: 44px; }
-    .logo {
-      width: 96px; height: 96px; border-radius: 24px;
-      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.35);
-      margin-bottom: 20px;
-    }
-    h1 { font-size: 2.4rem; letter-spacing: -0.03em; margin-bottom: 10px; }
-    .tagline { color: var(--muted); font-size: 1.05rem; max-width: 580px; margin: 0 auto; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin: 36px 0;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-    .card h3 { font-size: 1rem; margin-bottom: 6px; color: #fff; }
-    .card p { font-size: 0.9rem; color: var(--muted); }
-    .footer {
-      margin-top: 44px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    a { color: #38bdf8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .links { display: flex; gap: 20px; }
-  </style>
+  <meta name="description" content="PlanU is a calm, 100% offline-first Android day planner with Smart Plans, Auto-Plans, Focus Timer watch faces, Tactile Logs, 14 free Home Screen Widgets, and private Google Drive backup." />
+  <link rel="icon" type="image/png" href="planu_logo_120.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <img src="planu_logo_120.png" alt="PlanU App Logo" class="logo" />
-      <h1>PlanU</h1>
-      <p class="tagline">
-        Offline-first Day Planner with a vertical timeline, Time-Range plans, Reminders, To-Dos,
-        7-day Auto-Plans, optional Device Calendar Sync, Focus Timer, private tactile Logs, and
-        optional encrypted Google Drive backup.
-      </p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="planu_logo_120.png" alt="PlanU Logo" />
+        <span>PlanU</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Preview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a class="nav-cta" href="mailto:ritikbhushanyadav@gmail.com?subject=PlanU%20Support">Support</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="grid">
-      <div class="card">
-        <h3>Smart Plans &amp; Exact Alarms</h3>
-        <p>Schedule Start and End windows, Reminders, or To-Dos with exact-time notifications, native device alarm tones, and punctuality tracking.</p>
+  <main>
+    <!-- Hero -->
+    <section class="container hero">
+      <div>
+        <div class="pill-badge">Offline-First &bull; Zero Ads &bull; 100% Free</div>
+        <h1>Plan Your Whole Day, <span class="grad-text">Calmly.</span></h1>
+        <p class="hero-sub">
+          Meet PlanU — a tactile, privacy-first Android day planner combining vertical timelines,
+          57 Smart Plans, habit Auto-Plans, Focus Timer watch faces, private stationery Logs, and
+          14 resizable Home Screen Widgets.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#screenshots">Explore PlanU</a>
+          <a class="btn btn-secondary" href="mailto:ritikbhushanyadav@gmail.com?subject=PlanU%20Feedback%20%26%20Support">Contact Support</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip">
+            <strong>57+</strong>
+            <span>Smart Plans</span>
+          </div>
+          <div class="stat-chip">
+            <strong>14 Free</strong>
+            <span>Home Widgets</span>
+          </div>
+          <div class="stat-chip">
+            <strong>5 Faces</strong>
+            <span>Focus Timer</span>
+          </div>
+          <div class="stat-chip">
+            <strong>9 Themes</strong>
+            <span>+ Liquid Glass</span>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Auto-Plans &amp; Calendar Sync</h3>
-        <p>Automate repeating daily, weekday, weekend, or custom schedules 7 days ahead—with optional one-tap sync to your native device calendar.</p>
+      <div class="hero-phone">
+        <img src="screenshots/01_home_dashboard.png" alt="PlanU Home Dashboard Screenshot" loading="eager" />
       </div>
-      <div class="card">
-        <h3>Focus Timer, Logs &amp; Widgets</h3>
-        <p>Stay focused with a countdown timer, lap stopwatch, private Biometric/PIN-locked Logs, streak analytics, and dynamic theme Home Screen widgets.</p>
-      </div>
-      <div class="card">
-        <h3>100% Offline-First &amp; Private</h3>
-        <p>All data stays locally on your device by default with zero ads or tracking. Optionally connect Google Drive to back up inside your private app folder.</p>
-      </div>
-    </div>
+    </section>
 
-    <div class="footer">
-      <span>&copy; 2026 PlanU &bull; Contact: <a href="mailto:ritikbhushanyadav@gmail.com">ritikbhushanyadav@gmail.com</a></span>
-      <div class="links">
+    <!-- Interactive Screenshot Gallery -->
+    <section class="section-block" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Designed for Clarity &amp; Flow</h2>
+          <p>Tap any screen to inspect PlanU's calm dashboard, vertical timeline, Focus watch faces, tactile logs, and native widgets.</p>
+        </div>
+        <div class="shot-strip" aria-label="App screenshots">
+          <div class="shot-card" onclick="openLightbox('screenshots/01_home_dashboard.png', 'Home Dashboard')">
+            <img src="screenshots/01_home_dashboard.png" alt="PlanU Home Dashboard" loading="lazy" />
+            <strong>Home Dashboard</strong>
+            <span>PlanU Score, Perfect Day goal &amp; priorities</span>
+          </div>
+          <div class="shot-card" onclick="openLightbox('screenshots/02_plans_timeline.png', 'Plans Vertical Timeline')">
+            <img src="screenshots/02_plans_timeline.png" alt="PlanU Plans Timeline" loading="lazy" />
+            <strong>Plans Timeline</strong>
+            <span>Time-Range, Reminders &amp; Eisenhower To-Dos</span>
+          </div>
+          <div class="shot-card" onclick="openLightbox('screenshots/03_auto_plans_steps.png', 'Auto-Plans & Steps')">
+            <img src="screenshots/03_auto_plans_steps.png" alt="PlanU Auto-Plans and Step Tracking" loading="lazy" />
+            <strong>Auto-Plans &amp; Habits</strong>
+            <span>Streaks, measurable goals &amp; step counter</span>
+          </div>
+          <div class="shot-card" onclick="openLightbox('screenshots/04_focus_timer.png', 'Focus Timer & Desk Mode')">
+            <img src="screenshots/04_focus_timer.png" alt="PlanU Focus Timer" loading="lazy" />
+            <strong>Focus Timer</strong>
+            <span>5 watch faces, Desk Mode &amp; custom wheel</span>
+          </div>
+          <div class="shot-card" onclick="openLightbox('screenshots/05_tactile_logs.png', 'Tactile Stationery Logs')">
+            <img src="screenshots/05_tactile_logs.png" alt="PlanU Tactile Logs" loading="lazy" />
+            <strong>Tactile Logs</strong>
+            <span>5 stationery templates &amp; biometric vault</span>
+          </div>
+          <div class="shot-card" onclick="openLightbox('screenshots/06_home_widgets.png', '14 Free Home Screen Widgets')">
+            <img src="screenshots/06_home_widgets.png" alt="PlanU Home Screen Widgets" loading="lazy" />
+            <strong>14 Home Widgets</strong>
+            <span>Resizable native cards, heatmaps &amp; rings</span>
+          </div>
+          <div class="shot-card" onclick="openLightbox('screenshots/07_living_sky_privacy.png', 'Living Sky & Privacy')">
+            <img src="screenshots/07_living_sky_privacy.png" alt="PlanU Living Sky and Privacy" loading="lazy" />
+            <strong>Living Sky &amp; Privacy</strong>
+            <span>Astronomical Moon phase, App Lock &amp; Sync</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standout Features -->
+    <section class="section-block" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything You Need, Nothing in Your Way</h2>
+          <p>Crafted to stay fast, honest, and 100% offline — with optional cloud backup when you want it.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">✨</span>
+              <span class="feature-tag">57 Templates</span>
+            </div>
+            <h3>Smart Plans &amp; Starter Packs</h3>
+            <p>Tap + to create a custom plan or pick from 57 curated templates and multi-plan starter packs for work, study, fitness, and mindful routines.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">🗓️</span>
+              <span class="feature-tag">3 Plan Modes</span>
+            </div>
+            <h3>Vertical Timeline &amp; Eisenhower Board</h3>
+            <p>Schedule Time-Range sessions (Start &rarr; Focus &rarr; Finish), exact Reminders, and To-Dos with subtasks, priority quadrants, and Device Calendar sync.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">🔥</span>
+              <span class="feature-tag">Auto-Streaks</span>
+            </div>
+            <h3>Auto-Plans &amp; Offline Step Tracking</h3>
+            <p>Build repeating habits with measurable targets (e.g. 8 glasses of water) or Walk Daily on-device step tracking, with automatic daily streaks.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">⏱️</span>
+              <span class="feature-tag">5 Watch Faces</span>
+            </div>
+            <h3>Focus Timer &amp; Desk Mode</h3>
+            <p>Stay locked in with Eclipse, Chrono, Matrix, Flip &amp; Zenith watch faces, full-screen Desk Mode, and deep Analytics tracking PlanU Score and Consistency.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">🧩</span>
+              <span class="feature-tag">14 Free Styles</span>
+            </div>
+            <h3>Resizable Home Screen Widgets</h3>
+            <p>Pin crisp native Android widgets for Today, Up Next, interactive Checklists, Streak with 7-day dots, Week Strip, Week Grid, Heatmap, Month &amp; Journal.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">📓</span>
+              <span class="feature-tag">Biometric Vault</span>
+            </div>
+            <h3>Tactile Logs &amp; Private Topics</h3>
+            <p>Journal on 5 stationery templates (Classic, Notebook, Grid, Sticky &amp; Scrapbook). Lock Private Topics and the app with fingerprint, face, or PIN.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">🎨</span>
+              <span class="feature-tag">9 Palettes + Glass</span>
+            </div>
+            <h3>Liquid Glass &amp; Dynamic Icons</h3>
+            <p>Personalize PlanU with 9 dual-tone palettes (including True Light &amp; True Dark), Liquid Glass &amp; Ambient Aurora effects, and matching app icons.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">🛡️</span>
+              <span class="feature-tag">100% Offline</span>
+            </div>
+            <h3>Private by Design &amp; Drive Backup</h3>
+            <p>All data stays on your device with zero ads or trackers. Optionally sign in with Google to back up strictly to your hidden Google Drive AppData folder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Support CTA -->
+    <section class="section-block" id="support">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Questions, Feedback, or Support?</h2>
+            <p>
+              PlanU is built with care for offline privacy and calm daily productivity. Reach out anytime
+              for help, feature ideas, or data &amp; privacy inquiries.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-primary" href="mailto:ritikbhushanyadav@gmail.com?subject=PlanU%20Support">Email Support</a>
+            <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>PlanU: Offline Day Planner</strong> &bull; v2.2.1 &bull; &copy; 2026 PlanU<br />
+        Support: <a href="mailto:ritikbhushanyadav@gmail.com">ritikbhushanyadav@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
       </div>
     </div>
+  </footer>
+
+  <!-- Lightbox for full screenshot view -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lightbox-img" src="" alt="" />
   </div>
+
+  <script>
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt;
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
 </body>
 </html>
